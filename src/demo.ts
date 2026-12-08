@@ -14,7 +14,7 @@ rl?.on('close', () => (inputOpen = false));
 const pause = async () => {
   if (rl && inputOpen) await rl.question('\x1b[2m   (Enter for the next scene)\x1b[0m').catch(() => undefined);
 };
-const say = (s: string) => console.log(/^\n?\d\)/.test(s) ? `\x1b[1m${s}\x1b[0m` : s);
+const say = (s: string) => console.log(s.replace(/^(\n?)(\d\).*)$/s, '$1\x1b[1m$2\x1b[0m'));
 const iso = (ms: number) => new Date(ms).toISOString();
 
 async function main() {

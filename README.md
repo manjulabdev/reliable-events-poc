@@ -1,5 +1,9 @@
 # Reliable events PoC
 
+![Animated terminal recording of npm run demo: deduplicated crash alerts with escalation, offline work-order merge through an ERP outage, and remittance reconciliation](docs/demo.svg)
+
+<sub>Real output of `npm run demo` (in-memory backends), replayed as an animation.</sub>
+
 A NestJS + TypeScript service that takes events from devices, mobile apps and files and processes each one exactly once in effect. Duplicates, replays, outages and lost responses don't cause double alerts, double ERP updates or double postings. Each guarantee has a test that checks it.
 
 The same core runs three scenarios:
