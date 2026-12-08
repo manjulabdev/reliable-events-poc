@@ -1,0 +1,10 @@
+# Optional backing services. Without them the app runs fully in memory.
+# Start: docker compose up -d
+# Then:  REDIS_URL=redis://localhost:6379 MONGO_URL=mongodb://localhost:27017/reliable_events npm run dev
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]

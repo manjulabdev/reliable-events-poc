@@ -1,0 +1,40 @@
+{
+  "name": "reliable-events-poc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Proof of concept: an idempotent, retried, observable event pipeline in NestJS + TypeScript, with crash-alert, offline work-order sync and remittance scenarios.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/manjulabdev/reliable-events-poc.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "start": "node dist/main.js",
+    "dev": "tsx src/main.ts",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "demo": "tsx src/demo.ts",
+    "load": "tsx src/load/load-test.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "optionalDependencies": {
+    "bullmq": "^5.0.0",
+    "ioredis": "^5.4.0",
+    "mongodb": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

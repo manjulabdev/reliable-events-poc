@@ -1,0 +1,8 @@
+[
+  { "tenantId": "demo-clinic", "claimId": "CLM-1001", "expectedCents": 15000 },
+  { "tenantId": "demo-clinic", "claimId": "CLM-1002", "expectedCents": 9000 },
+  { "tenantId": "demo-clinic", "claimId": "CLM-1003", "expectedCents": 24000 },
+  { "tenantId": "demo-clinic", "claimId": "CLM-1004", "expectedCents": 12000 },
+  { "tenantId": "demo-clinic", "claimId": "CLM-1005", "expectedCents": 6000 },
+  { "tenantId": "demo-clinic", "claimId": "CLM-1006", "expectedCents": 4500 }
+]
