@@ -1,10 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createInterface } from 'node:readline/promises';
 import { createServices } from './services';
 import { OfflineWorkOrderClient } from './sim/offline-client';
 
-/** A narrated run of the three scenarios, in memory, for a screen recording. `npm run demo` */
-const say = (s: string) => console.log(s);
+/**
+ * A narrated run of the three scenarios, in memory, for a screen recording: `npm run demo`.
+ * Add `-- --step` to wait for Enter between scenes, so you can talk over each one.
+ */
+const rl = process.argv.includes('--step') ? createInterface({ input: process.stdin, output: process.stdout }) : undefined;
+let inputOpen = true;
+rl?.on('close', () => (inputOpen = false));
+const pause = async () => {
+  if (rl && inputOpen) await rl.question('\x1b[2m   (Enter for the next scene)\x1b[0m').catch(() => undefined);
+};
+const say = (s: string) => console.log(/^\n?\d\)/.test(s) ? `\x1b[1m${s}\x1b[0m` : s);
 const iso = (ms: number) => new Date(ms).toISOString();
 
 async function main() {
@@ -25,6 +35,7 @@ async function main() {
   await s.settle({ includeScheduled: true });
   for (const i of s.crash.list()) say(`   ${i.deviceId}: ${i.status}`);
 
+  await pause();
   say('\n2) Offline work-order sync: two technicians, no signal, then an ERP outage');
   const mk = (id: string) => new OfflineWorkOrderClient('plant-a', id, 'WO-42', { send: (e) => s.pipeline.ingestMany(e), pull: async (w) => s.workOrders.view('plant-a', w) });
   const a = mk('tech-a');
@@ -54,6 +65,7 @@ async function main() {
   await s.settle();
   say(`   ERP back, one response lost on the way: ${s.erp.appliedCount} updates in the ERP in total (1 from before the outage), duplicates ${s.erp.duplicateApplies}`);
 
+  await pause();
   say('\n3) Remittance: post what matches, explain what does not, re-run safely');
   const file = readFileSync(join(__dirname, '..', 'data', 'remittance', 'era-0001.835'), 'utf8');
   await s.remittance.submit('demo-clinic', file, s.pipeline);
@@ -65,6 +77,7 @@ async function main() {
   say(`   same file again: ${again.duplicates} duplicates, postings still ${s.remittance.listPostings().length}`);
   for (const x of s.remittance.listExceptions()) say(`   - ${x.claimId}: ${x.reason} (${x.detail})`);
 
+  rl?.close();
   await s.close();
 }
 

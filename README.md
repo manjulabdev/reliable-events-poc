@@ -38,7 +38,7 @@ Each external service is used only when its URL is set. With none set, everythin
 ```bash
 npm install
 npm test                  # 16 tests: core contracts + all three scenarios
-npm run demo              # narrated run of the three scenarios, for a recording
+npm run demo              # narrated run of the three scenarios (add -- --step to pause between scenes)
 npm run load -- --check   # load test over HTTP; fails if any guarantee breaks
 npm run load -- --direct  # same traffic straight into the pipeline (no HTTP)
 npm run dev               # API on http://localhost:3000
