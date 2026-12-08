@@ -25,9 +25,9 @@ async function main() {
   const imp = (id: string, device: string, g: number, at: number) => ({ tenantId: 'quin-demo', eventId: id, type: 'impact', source: `device:${device}`, occurredAt: iso(at), payload: { deviceId: device, peakG: g } });
   s.notifier.failNext = 2;
   const results = await s.pipeline.ingestMany([imp('a-1', 'helmet-7', 16, t), imp('a-2', 'helmet-7', 19, t + 300), imp('a-1', 'helmet-7', 16, t), imp('b-1', 'helmet-8', 12, t)]);
-  say(`   sent 4 events -> ${results.map((r) => `${r.eventId}:${r.status}`).join(', ')}`);
+  say(`   sent 4 events: ${results.map((r) => `${r.eventId} ${r.status === 'duplicate' ? 'duplicate (dropped)' : r.status}`).join(', ')}`);
   await s.settle();
-  for (const i of s.crash.list()) say(`   incident ${i.id} for ${i.deviceId}: ${i.eventIds.length} sample(s), alerted in ${i.alertedAt! - i.firstReceivedAt} ms`);
+  for (const i of s.crash.list()) say(`   one incident for ${i.deviceId}: ${i.eventIds.length} reading(s) merged, contacts alerted in ${i.alertedAt! - i.firstReceivedAt} ms`);
   say(`   SMS/email delivered: ${s.notifier.delivered.length}, duplicates: ${s.notifier.duplicateDeliveries}, provider failures retried: ${s.metrics.get('job_retries')}`);
   const helmet8 = s.crash.list().find((i) => i.deviceId === 'helmet-8')!;
   s.crash.acknowledge(helmet8.id);
